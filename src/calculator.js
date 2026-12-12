@@ -11,16 +11,20 @@ export function multiply(a, b) {
   return a * b; 
 } 
   
+export function power(a, b) {
+  return a ** b;
+}
+
 export function divide(a, b) { 
   if (b === 0) { 
     throw new Error('Ділення на нуль неможливе'); 
   } 
   return a / b;
 }
-const operations = { add, subtract, multiply, divide }; 
+const operations = { add, subtract, multiply, power, divide };
   
 /** 
- * Виконує операцію за її назвою: add, subtract, multiply, divide. 
+ * Виконує операцію за її назвою: add, subtract, multiply, power, divide.
  */ 
 export function calculate(op, a, b) { 
   const fn = operations[op]; 

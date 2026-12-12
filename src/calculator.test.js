@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest' 
-import { add, subtract, multiply, divide, calculate } from './calculator.js' 
+import { add, subtract, multiply, power, divide, calculate } from './calculator.js'
   
 // Модульні тести бізнес-логіки: без React і без браузера 
   
@@ -15,6 +15,10 @@ describe('calculator', () => {
   it('множення на нуль дає нуль', () => { 
     expect(multiply(7, 0)).toBe(0) 
   }) 
+
+  it('підносить число до степеня', () => {
+    expect(power(2, 3)).toBe(8)
+  })
   
   it('ділення з дробовим результатом', () => { 
     expect(divide(1, 4)).toBe(0.25) 
@@ -25,7 +29,7 @@ describe('calculator', () => {
   }) 
   
   it('невідома операція кидає помилку', () => { 
-    expect(() => calculate('power', 2, 3)).toThrow('power') 
+    expect(() => calculate('root', 2, 3)).toThrow('root')
   }) 
   
   // Один тест на кожен рядок таблиці 
@@ -33,6 +37,7 @@ describe('calculator', () => {
     ['add', 2, 3, 5], 
     ['subtract', 10, 4, 6], 
     ['multiply', 3, -2, -6], 
+    ['power', 2, 3, 8],
     ['divide', 9, 3, 3], 
   ])("calculate('%s', %d, %d) = %d", (op, a, b, expected) => { 
     expect(calculate(op, a, b)).toBe(expected) 
