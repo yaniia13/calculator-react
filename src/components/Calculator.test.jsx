@@ -33,7 +33,6 @@ describe('<Calculator />', () => {
     await user.type(screen.getByLabelText('Друге число'), '5') 
     await user.click(screen.getByRole('button', { name: 'Обчислити' })) 
   
-9 
     expect(screen.getByRole('status')).toHaveTextContent('Результат: 20') 
   }) 
   
